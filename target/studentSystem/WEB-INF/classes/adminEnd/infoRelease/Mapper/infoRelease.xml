@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="adminEnd.infoRelease.Mapper.infoRelease">
+    <select id="requiredId" resultType="int">
+    select stuId from student
+    where
+    <choose>
+
+        <when test ="stuName != null ">
+            stuName = #{stuName}
+        </when>
+        <when test ="stuDirection != null">
+            stuDirection = #{stuDirection}
+        </when>
+        <otherwise>
+            1=1
+        </otherwise>
+    </choose>
+
+    </select>
+
+    <insert id="addMsg">
+        insert into message values (#{msgId},#{msgInfo});
+    </insert>
+    <select id="searchToken" resultType="string">
+        select admAcc from admin
+        where admToken = #{admToken};
+    </select>
+</mapper>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="adminEnd.register.Mapper.registerMapper">
+    <select id="selectAdminByAcc"  parameterType = "string" resultType="string">
+        SELECT * FROM admin where admAcc = #{admAcc};
+    </select>
+
+    <select id="selectAdminKey" parameterType="string" resultType="String">
+        SELECT * FROM admin where admKey = #{admKey} ;
+    </select>
+
+    <insert id="insertAdmin">
+insert into admin (
+    admAcc,
+    admPassword,
+    admKey,
+    admName,
+    admAge,
+    admSex,
+    admCollege,
+    admDirection,
+    admJob)
+values (
+           #{admAcc},
+           #{admPassword},
+           #{admKey},
+           #{admName},
+           #{admAge},
+           #{admSex},
+           #{admCollege},
+           #{admDirection},
+           #{admJob}
+        );
+    </insert>
+
+    <select id="updateAdminKey" parameterType="string" >
+update adminKey set admIsUsed = "1" WHERE admKey = #{admKey};
+    </select>
+</mapper>

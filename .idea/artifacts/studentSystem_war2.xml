@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="war" build-on-make="true" name="studentSystem:war2">
+    <output-path>$PROJECT_DIR$/out/artifacts/studentSystem_war2</output-path>
+    <root id="archive" name="studentSystem_war.war">
+      <element id="artifact" artifact-name="studentSystem:war exploded" />
+    </root>
+  </artifact>
+</component>

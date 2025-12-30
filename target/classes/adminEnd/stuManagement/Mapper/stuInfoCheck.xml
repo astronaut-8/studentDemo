@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="adminEnd.stuManagement.Mapper.checkInfo">
+   <select id="selectNew" resultType="adminEnd.stuManagement.entity.checkEntity">
+       select * from stuAlter;
+   </select>
+    <select id="selectOld" resultType="adminEnd.stuManagement.entity.checkEntity">
+        select stuAcc as stuAlterAcc,stuCollege as stuAlterCollege,stuDirection as stuAlterDirection,stuAwards as stuAlterAwards,stuJob as stuAlterJob from student
+                where stuAcc = #{stuAcc};
+    </select>
+    <select id="getOld" resultType="adminEnd.stuManagement.entity.checkEntity">
+        select * from stuAlter where stuAlterAcc = #{stuAlterAcc};
+    </select>
+    <update id="updateCheckedInfo">
+        update student
+        <set>
+            <if test="stuAlterCollege != null">
+                stuCollege = #{stuAlterCollege},
+            </if>
+            <if test="stuAlterDirection != null">
+                stuDirection = #{stuAlterDirection},
+            </if>
+            <if test="stuAlterAwards != null">
+                stuAwards = #{stuAlterAwards},
+            </if>
+            <if test="stuAlterJob != null">
+                stuJob = #{stuAlterJob},
+            </if>
+        </set>
+        where stuAcc = #{stuAlterAcc};
+    </update>
+    <delete id="deleteInfoRequest">
+        delete from stuAlter
+        where stuAlterAcc = #{stuAlterAcc};
+    </delete>
+    <update id="updatePass">
+        update student set stuAlterIsPass = "0" where stuAcc = #{stuAcc};
+    </update>
+</mapper>

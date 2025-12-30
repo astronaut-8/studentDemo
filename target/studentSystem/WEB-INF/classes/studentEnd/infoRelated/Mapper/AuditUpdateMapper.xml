@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="studentEnd.infoRelated.Mapper.AuditUpdateMapper">
+
+    <select id="forEach" resultType="studentEnd.infoRelated.entity.StuAlter">
+        select * from stuAlter where stuAlterAcc = #{stuAlterAcc};
+    </select>
+
+
+
+    <update id="cover">
+        update stuAlter
+        <set>
+            <if test="stuAlterCollege != null and stuAlterCollege !=''">
+                stuAlterCollege = #{stuAlterCollege},
+            </if>
+            <if test="stuAlterDirection != null and stuAlterDirection !=''">
+                stuAlterDirection = #{stuAlterDirection},
+            </if>
+            <if test="stuAlterAwards != null and stuAlterAwards !=''">
+                stuAlterAwards = #{stuAlterAwards},
+            </if>
+            <if test="stuAlterJob != null and stuAlterJob !=''">
+                stuAlterJob = #{stuAlterJob},
+            </if>
+        </set>
+        where stuAlterAcc = #{stuAlterAcc};
+    </update>
+
+    <insert id="AuditUpdate" >
+        insert into stuAlter (stuAlterAcc,stuAlterCollege,stuAlterDirection,stuAlterAwards,stuAlterJob)
+        values (#{stuAlterAcc},#{stuAlterCollege},#{stuAlterDirection},#{stuAlterAwards},#{stuAlterJob});
+    </insert>
+    <update id="pass">
+        update student set stuAlterIsPass = "1" where stuAcc = #{stuAcc};
+    </update>
+
+
+
+
+
+
+</mapper><!--useGeneratedKeys="true" keyProperty="id"-->

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="adminEnd.stuManagement.Mapper.amandStu">
+    <update id="updateInfo">
+        update student
+            <set>
+                <if test="stuDirection != null">
+                    stuDirection = #{stuDirection},
+                </if>
+                <if test="stuJob != null">
+                    stuJob = #{stuJob},
+                </if>
+                <if test="stuCollege != null">
+                    stuCollege = #{stuCollege},
+                </if>
+                <if test="stuAwards != null">
+                    stuAwards = #{stuAwards},
+                </if>
+
+            </set>
+        where stuAcc = #{stuAcc};
+    </update>
+
+</mapper>

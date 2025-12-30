@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+namespace:名称空间
+-->
+<mapper namespace="studentEnd.infoRelated.Mapper.StuFilterMapper">
+
+    <select id="selectByToken" resultType="studentEnd.infoRelated.entity.Student">
+        SELECT *
+        FROM student
+        WHERE stuToken = #{arg0};
+    </select>
+
+<!--    <update id="setToken">-->
+<!--        update student-->
+<!--        set stuToken = IFNULL(stuToken,#{arg1})-->
+<!--        where stuAcc = #{arg0};-->
+<!--    </update>-->
+    <update id="setToken">
+        update student
+        set stuToken = #{arg1}
+        where stuAcc = #{arg0};
+    </update>
+
+</mapper>
+

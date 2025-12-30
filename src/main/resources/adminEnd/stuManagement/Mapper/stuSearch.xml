@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="adminEnd.stuManagement.Mapper.studentSearch">
+    <select id="search" resultType="adminEnd.stuManagement.entity.searchStu" >
+        select * from student
+        where
+            <choose>
+                <when test="stuName != null">
+                    stuName = #{stuName}
+                </when>
+                <when test="stuDirection != null">
+                    stuDirection = #{stuDirection}
+                </when>
+                <otherwise>
+                    1 =1
+                </otherwise>
+            </choose>
+    </select>
+</mapper>

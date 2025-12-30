@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="adminEnd.login.Mapper.login">
+    <select id="admSelect" resultType="adminEnd.login.entity.basicAdmin">
+    select * from admin where
+    admAcc = #{admAcc} and admPassword = #{admPassword};
+    </select>
+
+    <update id="tokenUpdate">
+        update admin
+        set
+            admToken = #{admToken}
+        where admAcc = #{admAcc};
+    </update>
+</mapper>
